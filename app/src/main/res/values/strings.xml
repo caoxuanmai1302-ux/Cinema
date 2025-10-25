@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Cinema</string>
+    <string name="title_home">Home</string>
+    <string name="title_dashboard">Dashboard</string>
+    <string name="title_notifications">Notifications</string>
+    <string name="hello_name">Xin chào, %1$s</string>
+    <string name="hello_name_placeholder">Xin chào, ...</string>
+    <string name="go_to_admin">Vào trang Admin</string>
+    <string name="logout">Đăng xuất</string>
+</resources>
