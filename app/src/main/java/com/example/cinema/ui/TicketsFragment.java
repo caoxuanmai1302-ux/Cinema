@@ -13,12 +13,14 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.cinema.R;
-import com.example.cinema.api.ApiClient;
+import com.example.cinema.api.ApiServerClient;
 import com.example.cinema.api.ApiService;
 import com.example.cinema.data.BookingDto;
 
+import java.text.NumberFormat;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import retrofit2.Call;
 import retrofit2.Callback;
@@ -28,12 +30,14 @@ public class TicketsFragment extends Fragment {
     RecyclerView rv;
     Ad ad;
 
-    @Nullable
-    @Override
+    @Nullable @Override
     public View onCreateView(@NonNull LayoutInflater i, @Nullable ViewGroup c, @Nullable Bundle b) {
         View v = i.inflate(R.layout.fragment_tickets, c, false);
         rv = v.findViewById(R.id.rv);
         rv.setLayoutManager(new LinearLayoutManager(requireContext()));
+        rv.setHasFixedSize(true);
+        rv.setItemViewCacheSize(12);
+
         ad = new Ad();
         rv.setAdapter(ad);
         load();
@@ -41,69 +45,76 @@ public class TicketsFragment extends Fragment {
     }
 
     void load() {
-        ApiClient.svc(requireContext(), ApiService.class)
-                .myBookings()
-                .enqueue(new Callback<List<BookingDto>>() {
-                    @Override
-                    public void onResponse(@NonNull Call<List<BookingDto>> call,
-                                           @NonNull Response<List<BookingDto>> r) {
-                        if (r.isSuccessful() && r.body() != null) {
-                            ad.set(r.body());
-                        }
-                    }
-
-                    @Override
-                    public void onFailure(@NonNull Call<List<BookingDto>> call, @NonNull Throwable t) {
-                        // TODO: show a Toast/log if bạn muốn
-                    }
-                });
+        ApiService api = ApiServerClient.get(requireContext()).create(ApiService.class);
+        api.myBookings().enqueue(new Callback<List<BookingDto>>() {
+            @Override public void onResponse(@NonNull Call<List<BookingDto>> call,
+                                             @NonNull Response<List<BookingDto>> r) {
+                if (!isAdded()) return;
+                if (r.isSuccessful() && r.body()!=null) {
+                    ad.submit(r.body());
+                } else {
+                    ad.submit(new ArrayList<>());
+                }
+            }
+            @Override public void onFailure(@NonNull Call<List<BookingDto>> call, @NonNull Throwable t) {
+                if (!isAdded()) return;
+                ad.submit(new ArrayList<>());
+            }
+        });
     }
 
     static class Ad extends RecyclerView.Adapter<VH> {
         final List<BookingDto> data = new ArrayList<>();
-
-        void set(List<BookingDto> d) {
+        void submit(List<BookingDto> list){
             data.clear();
-            data.addAll(d);
+            if (list!=null) data.addAll(list);
             notifyDataSetChanged();
         }
 
-        @NonNull
-        @Override
-        public VH onCreateViewHolder(@NonNull ViewGroup p, int viewType) {
-            View item = LayoutInflater.from(p.getContext()).inflate(R.layout.item_ticket, p, false);
-            return new VH(item);
+        @NonNull @Override public VH onCreateViewHolder(@NonNull ViewGroup p, int vt) {
+            return new VH(LayoutInflater.from(p.getContext()).inflate(R.layout.item_ticket, p, false));
         }
 
-        @Override
-        public void onBindViewHolder(@NonNull VH h, int position) {
-            BookingDto b = data.get(position);
-            h.title.setText(b.title);
+        @Override public void onBindViewHolder(@NonNull VH h, int i) {
+            BookingDto b = data.get(i);
 
-            // "Suất: %1$s • Tổng: %2$dđ"
-            h.info.setText(h.itemView.getContext().getString(R.string.ticket_info, b.startAt, (int) b.totalPrice));
+            // Title = Phòng
+            String roomTxt = (b.room != null && !b.room.isEmpty()) ? ("Phòng " + b.room) : "Phòng ?";
+            h.title.setText(roomTxt);
 
-            // "Ghế: %1$s"
-            h.seats.setText(h.itemView.getContext().getString(R.string.ticket_seats, b.seatCodesCsv));
+            // Info = Suất • Tổng
+            String start = (b.startAt != null) ? b.startAt : "?";
+            String tong = vnd(b.totalPrice);
+            h.info.setText("Suất: " + start + " • Tổng: " + tong);
 
-            h.status.setText(b.status);
+            // Seats
+            String seats = (b.seatCodesCsv != null) ? b.seatCodesCsv : "";
+            h.seats.setText("Ghế: " + seats);
+
+            // Status
+            h.status.setText(b.status != null ? b.status : "");
+
+            // Nếu layout có tvTotal thì set thêm (không bắt buộc)
+            TextView tvTotal = h.itemView.findViewById(R.id.tvTotal);
+            if (tvTotal != null) tvTotal.setText(tong);
         }
 
-        @Override
-        public int getItemCount() {
-            return data.size();
+        @Override public int getItemCount() { return data.size(); }
+
+        private static String vnd(double value) {
+            NumberFormat nf = NumberFormat.getInstance(new Locale("vi","VN"));
+            return nf.format(Math.round(value)) + "đ";
         }
     }
 
     static class VH extends RecyclerView.ViewHolder {
         final TextView title, info, seats, status;
-
         VH(@NonNull View v) {
             super(v);
             title = v.findViewById(R.id.tvTitle);
-            info = v.findViewById(R.id.tvInfo);
+            info  = v.findViewById(R.id.tvInfo);
             seats = v.findViewById(R.id.tvSeats);
-            status = v.findViewById(R.id.tvStatus);
+            status= v.findViewById(R.id.tvStatus);
         }
     }
 }

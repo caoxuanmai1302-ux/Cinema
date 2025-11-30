@@ -1,20 +1,12 @@
-import java.util.Properties
+import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
 
 plugins {
-    alias(libs.plugins.android.application)
-    // alias(libs.plugins.kotlin.android) // chỉ bật nếu bạn có code Kotlin trong app
+    id("com.android.application")
 }
 
 android {
     namespace = "com.example.cinema"
     compileSdk = 36
-
-    // Đọc TMDB_API_KEY từ local.properties mà không dùng API internal
-    val localProps = Properties().apply {
-        val f = rootProject.file("local.properties")
-        if (f.exists()) f.inputStream().use { load(it) }
-    }
-    val tmdbToken = localProps.getProperty("TMDB_API_KEY", "")
 
     defaultConfig {
         applicationId = "com.example.cinema"
@@ -24,29 +16,25 @@ android {
         versionName = "1.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        // BuildConfig sẽ được tạo trong package com.example.cinema
-        buildConfigField("String", "TMDB_API_KEY", "\"$tmdbToken\"")
+        // ✅ Lấy local.properties bằng API yêu cầu 'providers'
+        val props = gradleLocalProperties(rootDir, providers)
+        val apiBase = props.getProperty("API_BASE_URL", "http://10.0.2.2:3000/api/")
+        val tmdb    = props.getProperty("TMDB_API_KEY", "")
+
+        buildConfigField("String", "API_BASE_URL", "\"$apiBase\"")
+        buildConfigField("String", "TMDB_API_KEY", "\"$tmdb\"")
     }
 
-    buildTypes {
-        release {
-            isMinifyEnabled = false
-            proguardFiles(
-                getDefaultProguardFile("proguard-android-optimize.txt"),
-                "proguard-rules.pro"
-            )
-        }
+    buildFeatures {
+        viewBinding = true
+        buildConfig = true
     }
 
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17
         isCoreLibraryDesugaringEnabled = true
-    }
 
-    buildFeatures {
-        viewBinding = true
-        buildConfig = true
     }
 }
 
@@ -65,10 +53,17 @@ dependencies {
     implementation("com.squareup.retrofit2:converter-gson:2.11.0")
     implementation("com.squareup.okhttp3:logging-interceptor:4.12.0")
 
+    implementation("androidx.browser:browser:1.8.0")
+    
     implementation("com.github.bumptech.glide:glide:4.16.0")
     annotationProcessor("com.github.bumptech.glide:compiler:4.16.0")
+    implementation("com.squareup.okhttp3:okhttp:4.12.0")
 
-    testImplementation(libs.junit)
-    androidTestImplementation(libs.ext.junit)
-    androidTestImplementation(libs.espresso.core)
+    testImplementation("junit:junit:4.13.2")
+    androidTestImplementation("androidx.test.ext:junit:1.3.0")
+    androidTestImplementation("androidx.test.espresso:espresso-core:3.7.0")
+    implementation("androidx.swiperefreshlayout:swiperefreshlayout:1.1.0")
+    val navVersion = "2.7.7"
+    implementation("androidx.navigation:navigation-fragment-ktx:$navVersion")
+    implementation("androidx.navigation:navigation-ui-ktx:$navVersion")
 }

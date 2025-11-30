@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Fix nhanh cho lỗi attr not found khi link resource -->
+    <attr name="materialDividerThickness" format="dimension" />
+    <attr name="materialDividerColor" format="color" />
+</resources>

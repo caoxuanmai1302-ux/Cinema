@@ -7,4 +7,18 @@
     <string name="hello_name_placeholder">Xin chào, ...</string>
     <string name="go_to_admin">Vào trang Admin</string>
     <string name="logout">Đăng xuất</string>
+    <string name="ticket_info">Suất: %1$s • Tổng: %2$,dđ</string>
+    <string name="ticket_seats">Ghế: %1$s</string>
+
+    <string name="tmdb_base_url">https://api.themoviedb.org/3/</string>
+    <string name="menu_my_tickets">Vé của tôi</string>
+    <string name="menu_admin">Admin</string>
+    <string name="menu_logout">Đăng xuất</string>
+    <string name="tab_tickets">Vé của tôi</string>
+    <string name="tab_account">Tài khoản</string>
+
+    <string name="change_password_title">Đổi mật khẩu</string>
+    <string name="change_password_update">Cập nhật</string>
+    <string name="change_password_check">Vui lòng kiểm tra lại mật khẩu nhập</string>
+    <string name="change_password_sent">Đã gửi yêu cầu đổi mật khẩu</string>
 </resources>

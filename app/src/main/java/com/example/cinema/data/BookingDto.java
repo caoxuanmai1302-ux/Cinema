@@ -1,10 +1,24 @@
 package com.example.cinema.data;
 
+import com.google.gson.annotations.SerializedName;
+
+/** DTO phản hồi của GET /bookings/me */
 public class BookingDto {
+    @SerializedName("id")
     public long id;
-    public String title;
-    public String startAt;      // ISO
-    public String seatCodesCsv; // "A1,B2,B3"
-    public String status;       // PENDING/PAID/CANCELED
-    public double totalPrice;
+
+    @SerializedName("status")
+    public String status;          // ví dụ: PENDING / PAID / CANCELED
+
+    @SerializedName("room")
+    public String room;            // tên phòng chiếu
+
+    @SerializedName("startAt")
+    public String startAt;         // ISO string hoặc "yyyy-MM-dd HH:mm"
+
+    @SerializedName("seatCodesCsv")
+    public String seatCodesCsv;    // ví dụ: "A1,A2,A3"
+
+    @SerializedName("totalPrice")
+    public double totalPrice;      // tổng tiền
 }

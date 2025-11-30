@@ -4,15 +4,22 @@
     <application
         android:allowBackup="true"
         android:supportsRtl="true"
-        android:theme="@style/Theme.Material3.DayNight.NoActionBar">
+        android:theme="@style/Theme.Cinema"
+        android:usesCleartextTraffic="true"
+        android:networkSecurityConfig="@xml/network_security_config">
         <activity android:name=".ui.auth.LoginActivity"/>
         <activity android:name=".ui.auth.RegisterActivity"/>
         <activity android:name=".ui.admin.AdminActivity"/>
-        <activity android:name=".MainActivity"
+        <activity android:name=".MovieDetailActivity" />
+        <activity android:name=".SeatsActivity" />
+        <activity android:name=".MainActivity" />
+        <activity android:name=".PaymentActivity" />
+        <activity
+            android:name=".LauncherActivity"
             android:exported="true">
             <intent-filter>
-                <action android:name="android.intent.action.MAIN"/>
-                <category android:name="android.intent.category.LAUNCHER"/>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
     </application>
