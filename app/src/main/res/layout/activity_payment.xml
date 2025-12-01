@@ -1,0 +1,28 @@
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:padding="16dp">
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Ready" />
+
+    <Button
+        android:id="@+id/btnCreateBooking"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="1) Tạo booking (PENDING)" />
+
+    <Button
+        android:id="@+id/btnVnpay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2) Pay VNPAY" />
+
+    <Button
+        android:id="@+id/btnMomo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="2) Pay MoMo" />
+</LinearLayout>

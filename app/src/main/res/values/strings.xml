@@ -9,6 +9,8 @@
     <string name="logout">Đăng xuất</string>
     <string name="ticket_info">Suất: %1$s • Tổng: %2$,dđ</string>
     <string name="ticket_seats">Ghế: %1$s</string>
+    <string name="title_showtimes">Danh sách suất chiếu</string>
+
 
     <string name="tmdb_base_url">https://api.themoviedb.org/3/</string>
     <string name="menu_my_tickets">Vé của tôi</string>

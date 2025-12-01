@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/homeFragment">
+
+    <fragment
+        android:id="@+id/homeFragment"
+        android:name="com.example.cinema.ui.home.HomeFragment"
+        android:label="Home">
+        <action
+            android:id="@+id/action_home_to_detail"
+            app:destination="@id/movieDetailFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/movieDetailFragment"
+        android:name="com.example.cinema.ui.detail.MovieDetailFragment"
+        android:label="Movie Detail">
+        <action
+            android:id="@+id/action_detail_to_showtime"
+            app:destination="@id/showtimeFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/showtimeFragment"
+        android:name="com.example.cinema.ui.showtime.ShowtimeFragment"
+        android:label="Showtime">
+        <action
+            android:id="@+id/action_showtime_to_seats"
+            app:destination="@id/seatsFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/seatsFragment"
+        android:name="com.example.cinema.ui.seats.SeatsFragment"
+        android:label="Chọn ghế">
+        <action
+            android:id="@+id/action_seats_to_checkout"
+            app:destination="@id/checkoutFragment"/>
+    </fragment>
+
+    <fragment
+        android:id="@+id/checkoutFragment"
+        android:name="com.example.cinema.ui.checkout.CheckoutFragment"
+        android:label="Thanh toán" />
+
+    <!-- Vé của tôi -->
+    <fragment
+        android:id="@+id/ticketsFragment"
+        android:name="com.example.cinema.ui.TicketsFragment"
+        android:label="Vé của tôi" />
+
+    <!-- (tuỳ bạn) -->
+    <fragment
+        android:id="@+id/accountFragment"
+        android:name="com.example.cinema.ui.account.AccountFragment"
+        android:label="Tài khoản" />
+</navigation>

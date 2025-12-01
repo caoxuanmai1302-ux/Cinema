@@ -16,7 +16,6 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-/** Adapter hiển thị danh sách vé/đơn đặt của người dùng */
 public class TicketsAdapter extends RecyclerView.Adapter<TicketsAdapter.Holder> {
 
     public interface OnClick { void onTicket(BookingDto b); }
@@ -49,21 +48,16 @@ public class TicketsAdapter extends RecyclerView.Adapter<TicketsAdapter.Holder> 
     public void onBindViewHolder(@NonNull Holder h, int i) {
         BookingDto b = data.get(i);
 
-        // Tiêu đề: phòng chiếu
         h.setText(R.id.tvTitle, b.room != null ? ("Phòng " + b.room) : "Phòng ?");
 
-        // Thông tin suất + tổng tiền
         String start = b.startAt != null ? b.startAt : "?";
         String tong = vnd(b.totalPrice);
         h.setText(R.id.tvInfo, "Suất: " + start + " • Tổng: " + tong);
 
-        // Ghế (nếu layout có tvSeats)
         h.setTextIfExist(R.id.tvSeats, "Ghế: " + safe(b.seatCodesCsv));
 
-        // Trạng thái
         h.setText(R.id.tvStatus, safe(b.status));
 
-        // Nếu layout có thêm tvTotal thì set luôn
         h.setTextIfExist(R.id.tvTotal, tong);
 
         if (onClick != null) {
@@ -74,7 +68,6 @@ public class TicketsAdapter extends RecyclerView.Adapter<TicketsAdapter.Holder> 
     @Override
     public int getItemCount() { return data.size(); }
 
-    // ---------------- Holder ----------------
     static class Holder extends RecyclerView.ViewHolder {
         Holder(@NonNull View v) { super(v); }
 
@@ -88,7 +81,6 @@ public class TicketsAdapter extends RecyclerView.Adapter<TicketsAdapter.Holder> 
         }
     }
 
-    // ---------------- Helpers ----------------
     private static String safe(String s) { return s == null ? "" : s; }
     private static String vnd(double value) {
         NumberFormat nf = NumberFormat.getInstance(new Locale("vi","VN"));

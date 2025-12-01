@@ -14,6 +14,7 @@
         <activity android:name=".SeatsActivity" />
         <activity android:name=".MainActivity" />
         <activity android:name=".PaymentActivity" />
+        <activity android:name=".ui.TicketDetailActivity" />
         <activity
             android:name=".LauncherActivity"
             android:exported="true">

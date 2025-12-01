@@ -25,6 +25,8 @@ import java.util.Locale;
 import retrofit2.Call;
 import retrofit2.Callback;
 import retrofit2.Response;
+import android.content.Intent;
+import com.example.cinema.ui.TicketDetailActivity;
 
 public class TicketsFragment extends Fragment {
     RecyclerView rv;
@@ -78,25 +80,26 @@ public class TicketsFragment extends Fragment {
         @Override public void onBindViewHolder(@NonNull VH h, int i) {
             BookingDto b = data.get(i);
 
-            // Title = Phòng
             String roomTxt = (b.room != null && !b.room.isEmpty()) ? ("Phòng " + b.room) : "Phòng ?";
             h.title.setText(roomTxt);
 
-            // Info = Suất • Tổng
             String start = (b.startAt != null) ? b.startAt : "?";
             String tong = vnd(b.totalPrice);
             h.info.setText("Suất: " + start + " • Tổng: " + tong);
 
-            // Seats
             String seats = (b.seatCodesCsv != null) ? b.seatCodesCsv : "";
             h.seats.setText("Ghế: " + seats);
 
-            // Status
             h.status.setText(b.status != null ? b.status : "");
 
-            // Nếu layout có tvTotal thì set thêm (không bắt buộc)
             TextView tvTotal = h.itemView.findViewById(R.id.tvTotal);
             if (tvTotal != null) tvTotal.setText(tong);
+
+            h.itemView.setOnClickListener(v -> {
+                Intent intent = new Intent(v.getContext(), TicketDetailActivity.class);
+                intent.putExtra("bookingId", b.id);
+                v.getContext().startActivity(intent);
+            });
         }
 
         @Override public int getItemCount() { return data.size(); }
